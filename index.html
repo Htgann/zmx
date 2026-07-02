@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Kitty 粉色主题站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #fff0f7;
+            color: #444;
+        }
+        /* 顶部导航栏 */
+        header {
+            background: #ffffff;
+            padding: 16px 12%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 18px;
+            color: #ff5ca8;
+            font-weight: bold;
+        }
+        .nav-menu a {
+            color: #555;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+        }
+        .nav-menu a:hover {
+            color: #ff5ca8;
+        }
+        /* 首屏欢迎区域 */
+        .hero {
+            display: flex;
+            padding: 40px 12%;
+            align-items: center;
+            gap: 50px;
+            background: linear-gradient(135deg, #ffe6f2, #fff0f7);
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h1 {
+            font-size: 36px;
+            color: #ff4b9c;
+            margin-bottom: 16px;
+        }
+        .hero-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .btn-group button {
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            margin-right: 12px;
+        }
+        .btn-pink {
+            background: #ff4b9c;
+            color: white;
+        }
+        .btn-white {
+            background: #fff;
+            color: #ff4b9c;
+            border: 1px solid #ff4b9c !important;
+        }
+        .hero-img {
+            width: 340px;
+            height: 360px;
+            background: #ffd6e8;
+            border-radius: 8px;
+            background-image: url("https://images.wallpaperflare.com/original/2/381/hello-kitty-pink-strawberry-illustration.jpg");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        /* 为什么喜欢Kitty 六卡片区域 */
+        .reason-section {
+            padding: 60px 12%;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            color: #ff4b9c;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            width: 70px;
+            height: 2px;
+            background: #ff4b9c;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -8px;
+        }
+        .card-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .small-card {
+            background: #fff;
+            padding: 24px 16px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px #ffd0e380;
+            border: 1px solid #ffd6e8;
+        }
+        .small-card .icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #ff4b9c;
+        }
+        .small-card h4 {
+            color: #ff4b9c;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .small-card p {
+            font-size: 12px;
+            color: #777;
+            line-height: 1.6;
+        }
+        /* 粉色横幅分隔区（粉色Kitty暗纹背景） */
+        .banner-strip {
+            width: 100%;
+            padding: 70px 12%;
+            background: #ff6eb9;
+            text-align: center;
+            color: white;
+            background-image: url("https://images.wallpaperaccess.com/full/362/pink-heart-hello-kitty-background.jpg");
+            background-blend-mode: soft-light;
+            background-size: cover;
+            background-position: center;
+        }
+        .banner-strip h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .banner-strip p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        /* 精选内容三卡片区域，全部粉色系Kitty图 */
+        .content-section {
+            padding: 60px 12%;
+        }
+        .card-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .big-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px #ffd0e370;
+        }
+        .card-img {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        .img1 {
+            background-image: url("https://images.wallpaperflare.com/original/2/381/hello-kitty-pink-strawberry-illustration.jpg");
+        }
+        .img2 {
+            background-image: url("https://images.wallpaperflare.com/original/2/383/hello-kitty-pink-beach-vacation.jpg");
+        }
+        .img3 {
+            background-image: url("https://images.wallpaperflare.com/original/2/384/hello-kitty-pink-seaside-drink.jpg");
+        }
+        .card-text {
+            padding: 18px;
+        }
+        .card-text h4 {
+            color: #ff4b9c;
+            margin-bottom: 8px;
+        }
+        .card-text p {
+            font-size: 12px;
+            color: #777;
+            line-height: 1.6;
+        }
+        /* 底部页脚 */
+        footer {
+            background: #ff4b9c;
+            color: white;
+            text-align: center;
+            padding: 30px 12%;
+            font-size: 13px;
+        }
+        footer .footer-link {
+            margin: 10px 0;
+        }
+        footer .footer-link a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        /* 手机自适应 */
+        @media (max-width:768px){
+            .hero{flex-direction:column;text-align:center;}
+            .card-grid-6,.card-grid-3{grid-template-columns:1fr;}
+            .nav-menu{margin-top:10px;}
+            header{flex-direction:column;gap:10px;}
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header>
+        <div class="logo">💖 Hello Kitty</div>
+        <div class="nav-menu">
+            <a href=" ">首页</a >
+            <a href="#">故事</a >
+            <a href="#">相册</a >
+            <a href="#">视频</a >
+            <a href="#">关于</a >
+            <a href="#">联系</a >
+        </div>
+    </header>
+
+    <!-- 首屏欢迎区 -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>欢迎来到 Hello Kitty 的世界 💞</h1>
+            <p>这里充满了甜蜜、温暖和无尽的爱。与 Hello Kitty 一起开启一段魔幻之旅，探索友谊、梦想和温馨的故事。</p >
+            <div class="btn-group">
+                <button class="btn-pink">开始故事</button>
+                <button class="btn-white">浏览相册</button>
+            </div>
+        </div>
+        <div class="hero-img"></div>
+    </section>
+
+    <!-- 为什么喜欢Hello Kitty 6卡片 -->
+    <section class="reason-section">
+        <h2 class="section-title">为什么喜欢 Hello Kitty ✨</h2>
+        <div class="card-grid-6">
+            <div class="small-card">
+                <div class="icon">🎀</div>
+                <h4>温暖可爱</h4>
+                <p>Hello Kitty 的简单设计蕴含着无限的温暖和可爱，让人感到被关怀和理解。</p >
+            </div>
+            <div class="small-card">
+                <div class="icon">👫</div>
+                <h4>真挚友谊</h4>
+                <p>与朋友们一起冒险，体验真挚的友谊和互相支持的重要性。</p >
+            </div>
+            <div class="small-card">
+                <div class="icon">☁️</div>
+                <h4>美好梦想</h4>
+                <p>每个故事都传递着关于梦想、勇气和坚持不懈的美好寓意。</p >
+            </div>
+            <div class="small-card">
+                <div class="icon">🌈</div>
+                <h4>多彩世界</h4>
+                <p>探索充满色彩的世界，每一个新故事都会给你带来新的惊喜。</p >
+            </div>
+            <div class="small-card">
+                <div class="icon">💚</div>
+                <h4>爱与关怀</h4>
+                <p>Hello Kitty 教会我们如何去爱、关心身边的每一个人。</p >
+            </div>
+            <div class="small-card">
+                <div class="icon">🎉</div>
+                <h4>快乐时光</h4>
+                <p>在这里，每一刻都充满了欢笑和快乐的回忆。</p >
+            </div>
+        </div>
+    </section>
+
+    <!-- 粉色全屏横幅区块（粉色爱心Kitty背景） -->
+    <section class="banner-strip">
+        <h2>与 Hello Kitty 一起探索世界 ✨</h2>
+        <p>在这个充满爱和温暖的世界里，每一天都是新的冒险。让我们一起创造美好的回忆，分享那些温馨的时刻。</p >
+    </section>
+
+    <!-- 精选内容3卡片（全部粉色海滩Kitty插画） -->
+    <section class="content-section">
+        <h2 class="section-title">精选内容 💖</h2>
+        <div class="card-grid-3">
+            <div class="big-card">
+                <div class="card-img img1"></div>
+                <div class="card-text">
+                    <h4>甜蜜日常</h4>
+                    <p>探索 Hello Kitty 与朋友们的日常生活，充满温馨和欢笑的时刻。</p >
+                </div>
+            </div>
+            <div class="big-card">
+                <div class="card-img img2"></div>
+                <div class="card-text">
+                    <h4>冒险旅程</h4>
+                    <p>跟随 Hello Kitty 去冒险，发现世界的美妙和未知的惊喜。</p >
+                </div>
+            </div>
+            <div class="big-card">
+                <div class="card-img img3"></div>
+                <div class="card-text">
+                    <h4>创意工坊</h4>
+                    <p>学习如何制作属于自己的 Hello Kitty 作品和手工艺品。</p >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部页脚 -->
+    <footer>
+        <p>为我最喜欢的Hello Kitty制作的网页</p >
+        <div class="footer-link">
+            <a href="#">故事集</a >
+            <a href="#">相册</a >
+            <a href="#">视频</a >
+            <a href="#">关于我们</a >
+            <a href="#">联系我们</a >
+        </div>
+        <p>💖 与我们分享你的 Hello Kitty 故事 💖</p >
+    </footer>
+</body>
+</html>
